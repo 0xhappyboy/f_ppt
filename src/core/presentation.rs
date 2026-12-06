@@ -34,7 +34,7 @@ impl Default for FSlideSize {
 }
 /// Root of the PowerPoint document data model.
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
-pub struct FPresentation {
+pub struct FPpt {
     /// Package-level parts that are not modeled explicitly.
     pub package: FPackage,
     /// Ordered list of slides.
@@ -46,10 +46,10 @@ pub struct FPresentation {
     /// Whether the document has been modified since it was loaded.
     pub dirty: bool,
 }
-impl FPresentation {
+impl FPpt {
     /// Creates an empty in-memory presentation.
     pub fn new_empty() -> Self {
-        FPresentation::default()
+        FPpt::default()
     }
     /// Loads a presentation from a file on disk.
     pub fn with_path<P: AsRef<std::path::Path>>(path: P) -> crate::FPptResult<Self> {

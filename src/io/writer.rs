@@ -1,6 +1,6 @@
 //! Presentation serialization logic.
 use crate::core::media::FMediaType;
-use crate::core::presentation::FPresentation;
+use crate::core::presentation::FPpt;
 use crate::core::shape::*;
 use crate::core::slide::{FBackgroundType, FSlide};
 use crate::core::table::FTable;
@@ -33,7 +33,7 @@ struct ImagePlan {
     files: Vec<(String, Vec<u8>)>,
 }
 /// Serializes a complete presentation to bytes.
-pub(crate) fn serialize_presentation(pres: &FPresentation) -> crate::FPptResult<Vec<u8>> {
+pub(crate) fn serialize_presentation(pres: &FPpt) -> crate::FPptResult<Vec<u8>> {
     println!(
         "[DEBUG] serialize_presentation: starting with {} slides",
         pres.slide_count()
@@ -206,7 +206,7 @@ pub(crate) fn serialize_presentation(pres: &FPresentation) -> crate::FPptResult<
     Ok(cursor.into_inner())
 }
 /// Builds the image plan by scanning all slides for pictures and matching them to media parts.
-fn build_image_plan(pres: &FPresentation) -> ImagePlan {
+fn build_image_plan(pres: &FPpt) -> ImagePlan {
     // Map from normalized package path (e.g. ppt/media/image1.jpg) to bytes.
     let mut media_parts: HashMap<String, Vec<u8>> = HashMap::new();
     for part in &pres.package.parts {
@@ -450,7 +450,7 @@ fn serialize_content_types(
     out
 }
 /// Serializes the main presentation part.
-fn serialize_presentation_xml(pres: &FPresentation, master_rid: Option<&str>) -> String {
+fn serialize_presentation_xml(pres: &FPpt, master_rid: Option<&str>) -> String {
     let mut out = String::new();
     out.push_str(XML_DECL);
     out.push_str("<p:presentation xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\">");
@@ -492,7 +492,7 @@ fn serialize_presentation_xml(pres: &FPresentation, master_rid: Option<&str>) ->
 /// Serializes presentation relationships.
 /// Returns (rels_xml, theme_rid, master_rid, layout_rid)
 fn serialize_presentation_rels(
-    pres: &FPresentation,
+    pres: &FPpt,
 ) -> (String, Option<String>, Option<String>, Option<String>) {
     let mut out = String::new();
     out.push_str(XML_DECL);

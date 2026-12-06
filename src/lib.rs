@@ -5,7 +5,7 @@ mod io;
 mod pkg;
 mod xml;
 pub use core::media::{FImage, FMedia, FMediaType, FVideo};
-pub use core::presentation::{FPresentation, FSlideId, FSlideSize};
+pub use core::presentation::{FPpt, FSlideId, FSlideSize};
 pub use core::shape::{
     FAutoShape, FAutoShapeType, FConnector, FGraphicFrame, FGroupShape, FPicture, FPlaceholder,
     FPlaceholderType, FShape, FShapeContainer, FShapeProperties, FTextBody,

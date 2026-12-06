@@ -1,6 +1,6 @@
 //! Presentation parsing logic.
 use crate::core::media::{FImage, FMedia, FMediaType};
-use crate::core::presentation::{FPresentation, FSlideId, FSlideSize};
+use crate::core::presentation::{FPpt, FSlideId, FSlideSize};
 use crate::core::shape::*;
 use crate::core::slide::{FBackground, FBackgroundType, FSlide, FSlideLayout, FSlideTransition};
 use crate::core::table::*;
@@ -15,10 +15,10 @@ use std::collections::HashMap;
 use std::io::{Cursor, Read};
 use zip::read::ZipArchive;
 /// Parses a complete presentation from raw bytes.
-pub(crate) fn parse_presentation(data: &[u8]) -> crate::FPptResult<FPresentation> {
+pub(crate) fn parse_presentation(data: &[u8]) -> crate::FPptResult<FPpt> {
     let cursor = Cursor::new(data);
     let mut archive = ZipArchive::new(cursor)?;
-    let mut pres = FPresentation::default();
+    let mut pres = FPpt::default();
     let mut parts: Vec<FPackagePart> = Vec::new();
     let mut slide_rels: HashMap<String, String> = HashMap::new();
     let mut media_map: HashMap<String, FMediaType> = HashMap::new();
@@ -107,7 +107,7 @@ pub(crate) fn parse_presentation(data: &[u8]) -> crate::FPptResult<FPresentation
     Ok(pres)
 }
 /// Parses presentation.xml for slide size and slide ID list.
-fn parse_presentation_xml(xml: &[u8], pres: &mut FPresentation) -> crate::FPptResult<()> {
+fn parse_presentation_xml(xml: &[u8], pres: &mut FPpt) -> crate::FPptResult<()> {
     let text = std::str::from_utf8(xml)
         .map_err(|e| FPptError::Xml(format!("presentation.xml is not valid utf-8: {}", e)))?;
     if let Some(sld_sz) = extract_element_inner(text, "p:sldSz") {
