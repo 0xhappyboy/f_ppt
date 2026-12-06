@@ -1,6 +1,7 @@
 //! Theme structures.
+use serde::{Deserialize, Serialize};
 /// A color scheme.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FColorScheme {
     /// Name of the color scheme.
     pub name: Option<String>,
@@ -30,7 +31,7 @@ pub struct FColorScheme {
     pub followed_hyperlink: Option<String>,
 }
 /// A font scheme.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FFontScheme {
     /// Name of the font scheme.
     pub name: Option<String>,
@@ -44,7 +45,7 @@ pub struct FFontScheme {
     pub minor_east_asia: Option<String>,
 }
 /// Theme definition.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FTheme {
     /// Theme name.
     pub name: Option<String>,

@@ -1,5 +1,6 @@
 //! Package-level structures for the OOXML archive.
-#[derive(Debug, Clone, Default)]
+use serde::{Deserialize, Serialize};
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FPackagePart {
     /// Archive-relative path.
     pub path: String,
@@ -7,7 +8,7 @@ pub struct FPackagePart {
     pub data: Vec<u8>,
 }
 /// the entry point relationships and every part that was not parsed into a dedicated structure.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FPackage {
     pub main_part: String,
     pub parts: Vec<FPackagePart>,

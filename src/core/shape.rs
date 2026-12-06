@@ -1,7 +1,8 @@
 //! Shape structures for slides.
 use super::text::{FTextBodyProperties, FTextParagraph};
+use serde::{Deserialize, Serialize};
 /// Types of shapes in a slide.
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub enum FShape {
     /// A text box shape.
     TextBox(FShapeContainer),
@@ -19,7 +20,7 @@ pub enum FShape {
     Placeholder(FPlaceholder),
 }
 /// Container for shapes with text content.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FShapeContainer {
     /// Shape identifier.
     pub id: u32,
@@ -31,7 +32,7 @@ pub struct FShapeContainer {
     pub text_body: FTextBody,
 }
 /// Auto shape with preset geometry.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FAutoShape {
     /// Shape identifier.
     pub id: u32,
@@ -51,7 +52,7 @@ pub struct FAutoShape {
     pub line_width: Option<u32>,
 }
 /// Preset geometry types.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
 pub enum FAutoShapeType {
     #[default]
     Rectangle,
@@ -143,7 +144,7 @@ pub enum FAutoShapeType {
     ChartX,
 }
 /// A picture shape.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FPicture {
     /// Shape identifier.
     pub id: u32,
@@ -161,7 +162,7 @@ pub struct FPicture {
     pub target: Option<String>,
 }
 /// A group of shapes.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FGroupShape {
     /// Shape identifier.
     pub id: u32,
@@ -173,7 +174,7 @@ pub struct FGroupShape {
     pub properties: FShapeProperties,
 }
 /// A connector (line) shape.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FConnector {
     /// Shape identifier.
     pub id: u32,
@@ -193,7 +194,7 @@ pub struct FConnector {
     pub arrow_end: Option<String>,
 }
 /// A graphic frame (table, chart).
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FGraphicFrame {
     /// Shape identifier.
     pub id: u32,
@@ -207,7 +208,7 @@ pub struct FGraphicFrame {
     pub chart_relationship_id: Option<String>,
 }
 /// Placeholder types.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
 pub enum FPlaceholderType {
     #[default]
     None,
@@ -226,7 +227,7 @@ pub enum FPlaceholderType {
     Object,
 }
 /// A placeholder shape.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FPlaceholder {
     /// Shape identifier.
     pub id: u32,
@@ -242,7 +243,7 @@ pub struct FPlaceholder {
     pub text_body: FTextBody,
 }
 /// Position and size of a shape.
-#[derive(Debug, Clone, Copy, Default)]
+#[derive(Debug, Clone, Copy, Default, Serialize, Deserialize)]
 pub struct FShapeProperties {
     /// Left position in EMUs.
     pub x: i64,
@@ -260,7 +261,7 @@ pub struct FShapeProperties {
     pub flip_vertical: bool,
 }
 /// Text body container.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FTextBody {
     /// Body properties.
     pub body_properties: FTextBodyProperties,

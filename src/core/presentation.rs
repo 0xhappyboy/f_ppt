@@ -2,8 +2,9 @@
 use super::slide::FSlide;
 use super::theme::FTheme;
 use crate::FPackage;
+use serde::{Deserialize, Serialize};
 /// Identifies a slide within the presentation.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FSlideId {
     /// Relationship identifier pointing to the slide part.
     pub relationship_id: String,
@@ -13,7 +14,7 @@ pub struct FSlideId {
     pub slide: Option<Box<FSlide>>,
 }
 /// Slide dimensions in EMUs (English Metric Units).
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct FSlideSize {
     /// Width in EMUs.
     pub width: u32,
@@ -32,7 +33,7 @@ impl Default for FSlideSize {
     }
 }
 /// Root of the PowerPoint document data model.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FPresentation {
     /// Package-level parts that are not modeled explicitly.
     pub package: FPackage,

@@ -1,7 +1,8 @@
 //! Table structures.
 use super::text::FTextParagraph;
+use serde::{Deserialize, Serialize};
 /// A table cell.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FTableCell {
     /// Row span (vertical merge).
     pub row_span: u32,
@@ -21,7 +22,7 @@ pub struct FTableCell {
     pub raw_xml: Option<String>,
 }
 /// Cell borders.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FCellBorders {
     pub top: Option<FBorder>,
     pub left: Option<FBorder>,
@@ -29,7 +30,7 @@ pub struct FCellBorders {
     pub right: Option<FBorder>,
 }
 /// Border definition.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FBorder {
     /// Border style (single, double, etc.).
     pub style: Option<String>,
@@ -39,7 +40,7 @@ pub struct FBorder {
     pub color: Option<String>,
 }
 /// Cell margins.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FCellMargins {
     pub left: Option<u32>,
     pub top: Option<u32>,
@@ -47,7 +48,7 @@ pub struct FCellMargins {
     pub bottom: Option<u32>,
 }
 /// Table cell properties (tcPr).
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FTableCellProperties {
     /// Row span.
     pub row_span: Option<u32>,
@@ -61,7 +62,7 @@ pub struct FTableCellProperties {
     pub fill: Option<String>,
 }
 /// A table row.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FTableRow {
     /// Cells in the row.
     pub cells: Vec<FTableCell>,
@@ -71,7 +72,7 @@ pub struct FTableRow {
     pub raw_xml: Option<String>,
 }
 /// A table.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FTable {
     /// Rows of the table.
     pub rows: Vec<FTableRow>,

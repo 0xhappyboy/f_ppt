@@ -1,6 +1,7 @@
 //! Text body structures for shapes.
+use serde::{Deserialize, Serialize};
 /// Paragraph alignment.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
 pub enum FParagraphAlignment {
     #[default]
     Left,
@@ -12,7 +13,7 @@ pub enum FParagraphAlignment {
     ThaiDistributed,
 }
 /// Run-level formatting properties.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FRunProperties {
     /// Bold flag; `None` means unspecified (inherited).
     pub bold: Option<bool>,
@@ -44,7 +45,7 @@ pub struct FRunProperties {
     pub raw_xml: Option<String>,
 }
 /// A run of text with uniform formatting.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FRun {
     /// Text content of the run.
     pub text: String,
@@ -54,7 +55,7 @@ pub struct FRun {
     pub raw_xml: Option<String>,
 }
 /// A paragraph of text within a text body.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FTextParagraph {
     /// Alignment of the paragraph.
     pub alignment: Option<FParagraphAlignment>,
@@ -74,7 +75,7 @@ pub struct FTextParagraph {
     pub raw_xml: Option<String>,
 }
 /// Properties controlling text body layout.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FTextBodyProperties {
     /// Wrap text within shape bounds.
     pub wrap: Option<bool>,

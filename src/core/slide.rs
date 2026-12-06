@@ -1,7 +1,8 @@
 //! Slide-level structures.
 use super::shape::FShape;
+use serde::{Deserialize, Serialize};
 /// Background fill type.
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum FBackgroundType {
     /// No background override.
     None,
@@ -13,7 +14,7 @@ pub enum FBackgroundType {
     Picture,
 }
 /// Slide background.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FBackground {
     /// Type of background fill.
     pub fill_type: Option<FBackgroundType>,
@@ -23,7 +24,7 @@ pub struct FBackground {
     pub raw_xml: Option<String>,
 }
 /// Slide transition effect.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FSlideTransition {
     /// Transition type (fade, push, wipe, etc.).
     pub transition_type: Option<String>,
@@ -37,7 +38,7 @@ pub struct FSlideTransition {
     pub raw_xml: Option<String>,
 }
 /// Reference to a slide layout.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FSlideLayout {
     /// Relationship identifier of the layout part.
     pub relationship_id: Option<String>,
@@ -45,7 +46,7 @@ pub struct FSlideLayout {
     pub name: Option<String>,
 }
 /// A single slide in the presentation.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FSlide {
     /// Shapes on this slide, in z-order.
     pub shapes: Vec<FShape>,

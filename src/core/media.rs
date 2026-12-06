@@ -1,6 +1,7 @@
 //! Media structures for images and videos.
+use serde::{Deserialize, Serialize};
 /// Type of media content.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
 pub enum FMediaType {
     /// Unknown media type.
     #[default]
@@ -21,7 +22,7 @@ pub enum FMediaType {
     Mp4,
 }
 /// An image in the presentation.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FImage {
     /// Relationship ID.
     pub relationship_id: String,
@@ -37,7 +38,7 @@ pub struct FImage {
     pub alt_text: Option<String>,
 }
 /// A video in the presentation.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FVideo {
     /// Relationship ID.
     pub relationship_id: String,
@@ -49,7 +50,7 @@ pub struct FVideo {
     pub poster_relationship_id: Option<String>,
 }
 /// Media collection for the presentation.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FMedia {
     /// Images by relationship ID.
     pub images: Vec<FImage>,
