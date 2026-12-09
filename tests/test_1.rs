@@ -3,10 +3,9 @@ mod tests {
     use f_ppt::{
         FAutoShape, FAutoShapeType, FBackground, FBackgroundType, FColorScheme, FConnector,
         FFontScheme, FGraphicFrame, FGroupShape, FImage, FMedia, FMediaType, FPackagePart,
-        FParagraphAlignment, FPicture, FPlaceholder, FPlaceholderType, FPresentation, FRun,
-        FRunProperties, FShape, FShapeContainer, FShapeProperties, FSlide, FSlideId, FSlideSize,
-        FSlideTransition, FTable, FTableCell, FTableRow, FTextBody, FTextBodyProperties,
-        FTextParagraph, FTheme,
+        FParagraphAlignment, FPicture, FPlaceholder, FPlaceholderType, FPpt, FRun, FRunProperties,
+        FShape, FShapeContainer, FShapeProperties, FSlide, FSlideId, FSlideSize, FSlideTransition,
+        FTable, FTableCell, FTableRow, FTextBody, FTextBodyProperties, FTextParagraph, FTheme,
     };
     use std::io::Read;
     const TEST_IMAGE_URL_1: &str = "https://picsum.photos/id/237/200/200";
@@ -340,7 +339,7 @@ mod tests {
     /// Writes a comprehensive PPTX demo covering all features.
     #[test]
     fn write_demo_pptx() {
-        let mut pres = FPresentation::new_empty();
+        let mut pres = FPpt::new_empty();
         pres.slide_size = FSlideSize {
             width: 9144000,
             height: 6858000,
@@ -728,7 +727,7 @@ mod tests {
     /// Reads the demo PPTX and prints its contents.
     #[test]
     fn read_demo_pptx() {
-        let pres = FPresentation::with_path(demo_path()).expect("failed to read demo.pptx");
+        let pres = FPpt::with_path(demo_path()).expect("failed to read demo.pptx");
         println!("=== Presentation Info ===");
         println!("Slide Count: {}", pres.slide_count());
         println!(
